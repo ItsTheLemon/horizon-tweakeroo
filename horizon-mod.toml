@@ -1,6 +1,6 @@
 id = "tweakeroo_port"
 name = "Tweakeroo"
-version = "0.30.2-h1"
+version = "0.30.2-26.3-h1"
 authors = ["masa (original)", "sakura-ryoko (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0"
 api = "0.2"
@@ -12,8 +12,8 @@ credits = "Original mod: Tweakeroo by masa and sakura-ryoko, https://modrinth.co
 homepage = "https://github.com/ItsTheLemon/horizon-tweakeroo"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.mixin]]
@@ -283,11 +283,19 @@ bindings = [
 
 [[native.mixin]]
 id = "nausea_overlay"
-target = "horizon_client::game::render_tick::Game<'_>::ask_camera_overlay"
-kind = "HEAD"
-cancellable = true
+target = "horizon_client::game::render_tick::Game<'_>::screen_quads"
+kind = "WRAP_OPERATION"
+selector = "hud_overlays::camera_overlays"
+require = 1
+ordinal = 0
 helper = "src/mixin/nausea_overlay.rs"
-bindings = [{ name = "overlay", ty = "mod_api::CameraOverlay", value = "overlay" }]
+bindings = [
+    { name = "w", ty = "i32", value = "$arg0" },
+    { name = "h", ty = "i32", value = "$arg1" },
+    { name = "overlays", ty = "&horizon_client::hud_overlays::CameraOverlays", value = "$arg2" },
+    { name = "scope", ty = "&mut f32", value = "$arg3" },
+    { name = "operation", ty = "impl FnOnce(i32, i32, &horizon_client::hud_overlays::CameraOverlays, &mut f32) -> Vec<horizon_client::hud_layout::GuiDraw>", value = "$operation" },
+]
 
 [[native.mixin]]
 id = "nausea_spin"
