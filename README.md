@@ -14,6 +14,7 @@ A port of the Fabric mod [Tweakeroo](https://modrinth.com/mod/tweakeroo) by **ma
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [0.30.2-h3](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-h3) | [tweakeroo_port-0.30.2-h3.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-h3/tweakeroo_port-0.30.2-h3.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [0.30.2-h2](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-h2) | [tweakeroo_port-0.30.2-h2.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-h2/tweakeroo_port-0.30.2-h2.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [0.30.2-26.3-h2](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-26.3-h2) | [tweakeroo_port-0.30.2-26.3-h2.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-26.3-h2/tweakeroo_port-0.30.2-26.3-h2.hmod) |
 
