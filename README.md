@@ -8,14 +8,14 @@ A port of the Fabric mod [Tweakeroo](https://modrinth.com/mod/tweakeroo) by **ma
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The free camera looking back at the player](screenshots/freecam.jpg)
+![The free camera: look around while your character stays](screenshots/freecam.gif)
 
 ## Download
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
-| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [0.30.2-h1](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-h1) | [tweakeroo_port-0.30.2-h1.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-h1/tweakeroo_port-0.30.2-h1.hmod) |
-| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [0.30.2-26.3-h1](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-26.3-h1) | [tweakeroo_port-0.30.2-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-26.3-h1/tweakeroo_port-0.30.2-26.3-h1.hmod) |
+| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [0.30.2-h2](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-h2) | [tweakeroo_port-0.30.2-h2.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-h2/tweakeroo_port-0.30.2-h2.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [0.30.2-26.3-h2](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/tag/v0.30.2-26.3-h2) | [tweakeroo_port-0.30.2-26.3-h2.hmod](https://github.com/ItsTheLemon/horizon-tweakeroo/releases/download/v0.30.2-26.3-h2/tweakeroo_port-0.30.2-26.3-h2.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
 
@@ -50,14 +50,14 @@ Every tweak starts off. You press X + C, turn on the ones you want, and give the
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Night](screenshots/night.jpg)
-*Night*
+![The same place at midnight without and with the gamma tweak](screenshots/gamma.jpg)
+*The same place at midnight without and with the gamma tweak*
 
-![The same view with *Gamma Override*](screenshots/gamma.jpg)
-*The same view with *Gamma Override**
+![The village seen from the free camera](screenshots/camera.jpg)
+*The village seen from the free camera*
 
-![The Tweaks tab](screenshots/config.jpg)
-*The Tweaks tab*
+![The settings screen](screenshots/config.jpg)
+*The settings screen*
 
 ## Keys
 
@@ -114,6 +114,7 @@ Taken in game with this port, on Minecraft 26.4.1.
 
 ## Differences from the Fabric mod
 
+- A used totem of undying is only replaced in singleplayer, not on servers. Horizon's mod registry requires this.
 - *tweakSelectiveBlocksRendering* and the *selectiveBlocks* options do nothing.
 - *tweakRenderEdgeChunks*, *tweakPlayerListAlwaysVisible* and *tweakSpectatorTeleport* do nothing.
 - In the Yeets tab, *disableObserver*, *disableSlimeBlockSlowdown* and *disableVillagerTradeLocking* do nothing.
