@@ -134,6 +134,13 @@ fn swap_hand_if_nearly_broken(host: &mut dyn ClientHost, off: bool) {
     }
 }
 
+const TOTEM: &str = "minecraft:totem_of_undying";
+
+/// The player's own singleplayer world. Horizon's mod registry only allows replacing a used totem there.
+fn own_world(host: &dyn ClientHost) -> bool {
+    host.client_session().client_server().is_some_and(|s| s.integrated_local)
+}
+
 /// `stackBeforeUse` and `hotbarSlot` for both hands, with `tryRestockHand`.
 #[derive(Default)]
 pub struct Restock {
@@ -147,6 +154,9 @@ pub struct Restock {
 impl Restock {
     fn allowed(host: &dyn ClientHost, stack: &ItemStack) -> bool {
         let id = id(host, stack);
+        if id == TOTEM && !own_world(host) {
+            return false;
+        }
         crate::tweaks::allowed("handRestockListType", "handRestockBlackList", "handRestockWhiteList", &id)
             && crate::link::restock_allowed(&id)
     }
@@ -170,11 +180,11 @@ impl Restock {
 
     /// `MixinClientPacketListener`: a totem in a hand is about to be used up.
     pub fn totem_used(&mut self, host: &dyn ClientHost) {
-        if !flags::tweak(tw::HAND_RESTOCK) {
+        if !flags::tweak(tw::HAND_RESTOCK) || !own_world(host) {
             return;
         }
         for (hand, side) in [Hand::Main, Hand::Off].into_iter().enumerate() {
-            if host.local_held_stack(side).is_some_and(|s| id(host, &s) == "minecraft:totem_of_undying") {
+            if host.local_held_stack(side).is_some_and(|s| id(host, &s) == TOTEM) {
                 self.totem[hand] = 10;
                 // The server takes the main hand's first.
                 return;
@@ -209,7 +219,7 @@ impl Restock {
             return;
         }
         self.totem[hand] = 0;
-        let totem = |i: &usize| inv[*i].as_ref().is_some_and(|s| id(host, s) == "minecraft:totem_of_undying");
+        let totem = |i: &usize| inv[*i].as_ref().is_some_and(|s| id(host, s) == TOTEM);
         if let Some(found) = slot_order().rev().find(totem) {
             to_either_hand(host, found, off);
         }
